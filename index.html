@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euchre Scorekeeper</title>
+<meta name="description" content="Run a six-round individual Euchre tournament, record table results, and track standings.">
+<style>
+:root{--ink:#192c26;--green:#123f31;--dark:#0a2e23;--bg:#f3f5f1;--line:#dbe2db;--muted:#596e64;--accent:#cf9b49;--white:#fff;--red:#a33e43;--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-size:16px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b6863e;outline-offset:3px}header{background:var(--dark);color:white;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(5vw,calc((100vw - 1220px)/2));border-bottom:4px solid var(--accent)}.brand{display:flex;align-items:center;gap:13px}.suitmark{width:49px;height:49px;background:#fff;border-radius:11px;display:flex;justify-content:center;align-items:center;color:var(--dark);font-family:Georgia,serif;font-size:29px;letter-spacing:-5px;padding-right:5px;transform:rotate(-5deg)}.suitmark span{color:var(--red);font-size:20px;align-self:flex-end;margin-bottom:6px}h1,h2,h3,p{margin:0}h1{font-size:1.25rem;letter-spacing:-.025em}header p{font-size:.83rem;color:#cdded4}.save{font-size:.83rem;color:#e5eee8;white-space:nowrap;display:flex;align-items:center;gap:7px}.save:before{content:"";height:8px;width:8px;border-radius:50%;background:#8ed0a5}main{max-width:1220px;margin:auto;padding:30px 24px}.overview{display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(115deg,#123f31,#206044);color:#fff;border-radius:var(--radius);padding:27px 30px;box-shadow:0 8px 24px #16372812}.eyebrow{font-size:.75rem;letter-spacing:.14em;font-weight:750;color:#c5dfce;margin-bottom:6px}.overview h2{font-size:clamp(1.55rem,3vw,2.15rem);font-weight:750;letter-spacing:-.04em}.overview p:last-child{color:#d8e8df;font-size:.93rem;margin-top:4px}.progressbox{width:250px;flex-shrink:0;font-size:.9rem}.progressbox>span:first-child{font-weight:650}.progressbox>span:last-child{font-size:.8rem;color:#c4dfce}.track{height:8px;background:#ffffff35;border-radius:10px;overflow:hidden;margin:8px 0 3px}.track>div{height:100%;background:#f1c16b;width:0;transition:width .2s}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:24px 0;padding:0 0 0;overflow:auto}.tabs button{flex-shrink:0;padding:12px 16px;color:var(--muted);border:0;background:transparent;font-weight:650;border-bottom:3px solid transparent}.tabs .active{color:var(--dark);border-color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-head h2{font-size:1.45rem;letter-spacing:-.03em}.section-head p{font-size:.9rem;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 8px #193c2105}.round-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}.round-nav button{min-height:60px;text-align:left;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;color:var(--ink);font-weight:700}.round-nav small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}.round-nav button.selected{border:2px solid var(--green);padding:9px 12px;background:#e9f3ed}.round-nav .complete small{color:#2c7850}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}.table-card{padding:0;overflow:hidden;margin-bottom:14px}.table-head{display:flex;justify-content:space-between;align-items:center;padding:14px 19px;border-bottom:1px solid var(--line);background:#fbfcfa}.table-head h3{font-size:1rem}.status{font-size:.8rem;font-weight:650;color:var(--muted);background:#edf0ed;border-radius:20px;padding:4px 9px}.status.done{color:#1c6947;background:#e3f3e8}.match{display:grid;grid-template-columns:1fr 45px 1fr;align-items:stretch;gap:9px;padding:16px 19px 12px}.team{border:1px solid var(--line);border-radius:10px;padding:13px;text-align:left;background:#fafbf9;min-width:0}.team.winner{border-color:#39815a;background:#e9f4ed}.team-label{font-size:.76rem;letter-spacing:.07em;font-weight:700;color:var(--muted);margin-bottom:7px}.person{display:flex;align-items:center;gap:7px;margin:7px 0;font-weight:650;overflow-wrap:anywhere}.number{width:25px;height:25px;flex:none;border-radius:50%;background:#e4eae4;color:#365346;font-size:.76rem;display:grid;place-items:center}.vs{align-self:center;color:#8d9b91;text-align:center;font-size:.8rem;font-weight:700}.result-controls{display:flex;flex-wrap:wrap;gap:6px;padding:0 19px 12px}.result-controls button{flex:1;min-width:80px;padding:9px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:650;color:var(--ink);font-size:.88rem}.result-controls button.chosen{background:var(--green);color:#fff;border-color:var(--green)}.bonus-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:13px 19px;border-top:1px solid var(--line);background:#fbfcfa;font-size:.88rem}.bonus-row label{display:flex;align-items:center;gap:8px;cursor:pointer}.bonus-row input{accent-color:var(--green);width:18px;height:18px}.bonus-row label.disabled{opacity:.5;cursor:default}.subtle{color:var(--muted)}.linkbtn{background:none;border:0;color:#35664b;text-decoration:underline;padding:2px;font-size:.85rem}.leaderboard h3{font-size:1.15rem;margin-bottom:5px}.leaderboard>p{font-size:.85rem;color:var(--muted);margin-bottom:13px}.mini-row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.mini-row .rank{font-size:.8rem;color:var(--muted);font-weight:700}.mini-row .score{font-weight:800;font-variant-numeric:tabular-nums}.mini-row .player{min-width:0;overflow-wrap:anywhere}.rank.first{color:#9c6c1d}.btn,.primary,.secondary,.danger{padding:10px 15px;border-radius:9px;border:1px solid var(--line);font-weight:700;background:#fff;color:var(--green)}.primary{background:var(--green);color:white;border-color:var(--green)}.secondary:disabled,.primary:disabled{opacity:.4;cursor:default}.danger{background:#a33e43;color:white;border-color:#a33e43}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.round-actions{display:flex;justify-content:space-between;gap:10px;margin:18px 0}.notice{padding:13px 15px;border:1px solid #e4c990;border-radius:10px;background:#fff5db;color:#694c16;font-size:.91rem;margin-bottom:15px}.bye{padding:13px 16px;background:#f0f2ed;border:1px dashed #bfcac0;border-radius:10px;margin-bottom:15px;color:#435b4e}.bye strong{color:var(--ink)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);background:#f7f9f6;font-size:.83rem;font-weight:750}td.name,th.name{text-align:left}td.name{font-weight:650}td.total{font-size:1.1rem;font-weight:800;color:var(--green)}td.bye-mark{color:#7c857d;font-size:.8rem}tbody tr:last-child td{border-bottom:0}tr.top td{background:#f4f9f2}td small{color:#6f8175;font-size:.73rem}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:.85rem;color:var(--muted);font-weight:650}.field input,.field select{width:100%;padding:10px 12px;border:1px solid #cbd5cc;border-radius:8px;color:var(--ink);background:#fff}.field input:focus{outline:2px solid var(--green);outline-offset:1px}.setup-panel h3{margin-bottom:14px}.setup-panel .field{margin-bottom:13px}.roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roster-grid label{display:flex;align-items:center;gap:9px}.roster-grid input{min-width:0;width:100%;padding:10px 12px;border:1px solid #cbd5cc;border-radius:8px}.settings-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.setting-note{font-size:.88rem;color:var(--muted);margin-bottom:14px}.rules{margin-top:20px}.rule-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.rule-list>div{background:#f4f7f3;border-radius:9px;padding:12px}.rule-list strong{font-size:1.3rem;color:var(--green);display:block}.rule-list span{font-size:.84rem}.schedule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.schedule-grid .panel{padding:15px}.schedule-grid h3{margin-bottom:8px}.schedule-grid table td{white-space:normal;font-size:.88rem;padding:9px 5px}.schedule-grid table th{font-size:.78rem;padding:8px 5px}.schedule-bye{margin-top:10px;color:var(--muted);font-size:.85rem}footer{display:flex;justify-content:center;gap:10px;margin:30px 0 5px;color:var(--muted);font-size:.83rem;flex-wrap:wrap}footer>span:first-child{color:var(--green);font-size:1rem}dialog{border:1px solid var(--line);border-radius:15px;padding:24px;max-width:420px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#10271bbb}dialog p{margin:10px 0 20px}.empty{padding:24px 0;color:var(--muted);text-align:center}.full{width:100%;margin-top:12px}.print-only{display:none}
+@media(max-width:760px){header{padding:17px 15px}.save{font-size:.72rem}.brand{gap:9px}.suitmark{width:40px;height:40px}h1{font-size:1.08rem}main{padding:20px 14px}.overview{padding:20px;flex-direction:column;align-items:stretch;gap:18px}.progressbox{width:auto}.tabs{margin-top:16px}.tabs button{padding:10px 11px;font-size:.9rem}.layout,.settings-grid{grid-template-columns:1fr}.round-nav{grid-template-columns:repeat(3,1fr)}.section-head{align-items:flex-start;flex-wrap:wrap}.schedule-grid{grid-template-columns:1fr}.panel{padding:16px}.table-card{padding:0}.match{padding:12px 12px 10px;grid-template-columns:1fr 24px 1fr;gap:6px}.table-head,.bonus-row{padding:12px}.result-controls{padding:0 12px 12px}.team{padding:10px}.rule-list{grid-template-columns:repeat(2,1fr)}.roster-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.leaderboard{margin-top:0}.save:before{display:none}}
+@media print{header{color:#000;background:none;border-bottom:2px solid #333;padding:12px}.suitmark,.save,.tabs,button,.round-actions,footer,.no-print{display:none!important}main{max-width:none;padding:12px}.overview{background:white;color:black;border:1px solid #ccc;box-shadow:none;padding:12px;display:block}.overview p,.overview p:last-child,.progressbox>span:last-child{color:#444}.progressbox{width:auto}.track{display:none}.panel{box-shadow:none;break-inside:avoid}.schedule-grid{grid-template-columns:1fr 1fr}th,td{padding:6px 5px}.print-only{display:block}.layout{grid-template-columns:1fr}.leaderboard{display:none}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="suitmark" aria-hidden="true">♠<span>♥</span></div><div><h1>Euchre Scorekeeper</h1><p>Six-round tournament</p></div></div><div class="save" id="save-status" role="status">Saved on this device</div></header>
+<main>
+<section class="overview">
+<div><p class="eyebrow">TOURNAMENT</p><h2 id="tournament-title">8-player tournament</h2><p id="tournament-meta">2 tables · 6 rounds · Individual scoring</p></div>
+<div class="progressbox"><span id="progress-label">0 of 12 games recorded</span><div class="track" role="progressbar" aria-label="Games recorded" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div id="progress-fill"></div></div><span id="progress-note">Ready to play</span></div>
+</section>
+<nav class="tabs" aria-label="Tournament views"><button data-tab="rounds" class="active">Score rounds</button><button data-tab="standings">Standings</button><button data-tab="setup">Players & settings</button><button data-tab="schedule">Schedule</button></nav>
+<div id="content"></div>
+<footer><span>♠ ♥ ♣ ♦</span> <span>Win 2 · Euchre bonus win 3 · Tie 1 · Loss or bye 0</span></footer>
+</main>
+<dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-copy"></p><div class="actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="danger">Confirm</button></div></form></dialog>
+<script>
+"use strict";
+const SCHEDULES={
+  6:[[[3,4,5,6]],[[1,5,2,6]],[[1,4,2,3]],[[1,6,4,5]],[[1,2,3,6]],[[2,4,3,5]]],
+  8:[[[1,8,2,7],[3,6,4,5]],[[1,7,8,6],[2,5,3,4]],[[1,6,7,5],[8,4,2,3]],[[1,5,6,4],[7,3,8,2]],[[1,4,5,3],[6,2,7,8]],[[1,3,4,2],[5,8,6,7]]],
+  10:[[[2,9,3,8],[4,7,5,6]],[[1,9,2,7],[3,6,4,5]],[[1,8,9,7],[2,5,3,4]],[[1,7,8,6],[9,5,2,3]],[[1,6,7,5],[8,4,9,3]],[[6,4,7,3],[8,2,9,10]]],
+  12:[[[1,12,2,11],[3,10,4,9],[5,8,6,7]],[[1,11,12,10],[2,9,3,8],[4,7,5,6]],[[1,10,11,9],[12,8,2,7],[3,6,4,5]],[[1,9,10,8],[11,7,12,6],[2,5,3,4]],[[1,8,9,7],[10,6,11,5],[12,4,2,3]],[[1,7,8,6],[9,5,10,4],[11,3,12,2]]],
+  balanced:[[[9,2,8,3],[4,6,7,5]],[[4,5,10,3],[7,6,1,8]],[[5,10,9,7],[4,2,1,6]],[[2,6,5,9],[3,1,10,8]],[[9,3,7,1],[2,8,10,4]],[[6,9,3,4],[2,5,7,8]]]
+};
+const KEY="euchre-scorekeeper-v1";
+const fresh=()=>({count:8,variant:"original",names:{},results:{},tiebreak:"bonus",round:0,tab:"rounds"});
+let state=fresh();
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&[6,8,10,12].includes(x.count)){state={...state,...x};}}catch{}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ids=()=>Array.from({length:state.count},(_,i)=>i+1);
+const schedule=()=>SCHEDULES[state.count===10&&state.variant==="balanced"?"balanced":state.count];
+const name=p=>state.names[p]?.trim()||"Player "+p;
+const bye=r=>ids().filter(i=>!schedule()[r].flat().includes(i));
+const result=(r,t)=>state.results[r+"-"+t];
+const gameCount=()=>schedule().reduce((a,round)=>a+round.length,0);
+const recordedCount=()=>schedule().reduce((a,round,r)=>a+round.filter((_,t)=>!!result(r,t)).length,0);
+const roundCount=r=>schedule()[r].filter((_,t)=>!!result(r,t)).length;
+const fullRound=r=>roundCount(r)===schedule()[r].length;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("#save-status").textContent="Saved on this device";}catch{$("#save-status").textContent="Local save unavailable";}}
+function compute(){
+ let rows=ids().map(p=>({p,name:name(p),points:0,bonus:0,wins:0,played:0,byes:0,rounds:Array(6).fill(null)}));
+ schedule().forEach((tables,r)=>{
+  bye(r).forEach(p=>{rows[p-1].byes++;rows[p-1].rounds[r]="B";});
+  tables.forEach((team,t)=>{
+   const res=result(r,t);if(!res)return;
+   team.forEach((p,i)=>{
+    let v=rows[p-1],win=res.winner===(i<2?"A":"B"),b=win&&res.bonus;
+    let pts=res.winner==="tie"?1:win?(b?3:2):0;
+    v.rounds[r]=pts;v.points+=pts;v.played++;v.wins+=Number(win);v.bonus+=Number(b);
+   });
+  });
+ });
+ const useBonus=state.tiebreak==="bonus";
+ rows.sort((a,b)=>b.points-a.points||(useBonus?b.bonus-a.bonus:0)||a.p-b.p);
+ rows.forEach((a,i)=>a.rank=i&&a.points===rows[i-1].points&&(!useBonus||a.bonus===rows[i-1].bonus)?rows[i-1].rank:i+1);
+ return rows;
+}
+function confirmAction(title,copy,fn){
+ let d=$("#confirm-dialog");$("#confirm-title").textContent=title;$("#confirm-copy").textContent=copy;
+ d.showModal();d.addEventListener("close",()=>{if(d.returnValue==="confirm")fn();},{once:true});
+}
+function renderHeader(){
+ const n=recordedCount(),total=gameCount();
+ $("#tournament-title").textContent=state.count+"-player tournament";
+ $("#tournament-meta").textContent=schedule()[0].length+(schedule()[0].length===1?" table":" tables")+" · 6 rounds · Individual scoring";
+ $("#progress-label").textContent=n+" of "+total+" games recorded";
+ $("#progress-fill").style.width=n/total*100+"%";
+ $(".track").setAttribute("aria-valuemax",total);$(".track").setAttribute("aria-valuenow",n);
+ $("#progress-note").textContent=n===total?"Tournament complete":n===0?"Ready to play":Array.from({length:6},(_,i)=>i).filter(fullRound).length+" of 6 rounds complete";
+ document.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false");});
+}
+function display(tab=state.tab){state.tab=tab;save();renderHeader();$("#content").innerHTML=({rounds:renderRounds,standings:renderStandings,setup:renderSetup,schedule:renderSchedule}[tab]||renderRounds)();}
+const person=p=>'<div class="person"><span class="number">'+p+'</span><span>'+esc(name(p))+'</span></div>';
+const teamName=arr=>arr.map(p=>esc(name(p))+" (#"+p+")").join(" &amp; ");
+function mini(){
+ const rows=compute(),n=recordedCount();
+ return '<aside class="panel leaderboard"><h3>Live standings</h3><p>'+(n?"Ranked by total tournament points":"Record your first game to begin.")+'</p>'+rows.map(x=>'<div class="mini-row"><span class="rank '+(x.rank===1&&n?"first":"")+'">'+(n?x.rank:"–")+'</span><span class="player">'+esc(x.name)+'</span><span class="score">'+x.points+'</span></div>').join("")+'<button class="secondary full" data-action="standings">Full standings</button></aside>';
+}
+function matchCard(team,r,t){
+ const res=result(r,t),w=res?.winner||"",b=!!res?.bonus;
+ const button=(value,label)=>'<button data-action="result" data-table="'+t+'" data-value="'+value+'" class="'+(w===value?"chosen":"")+'" aria-pressed="'+(w===value)+'">'+label+'</button>';
+ return '<article class="panel table-card"><div class="table-head"><h3>Table '+(t+1)+'</h3><span class="status '+(res?"done":"")+'">'+(res?(w==="tie"?"Tie recorded":"Team "+w+" · "+(b?3:2)+" pts each"):"Not recorded")+'</span></div><div class="match"><div class="team '+(w==="A"?"winner":"")+'"><div class="team-label">TEAM A</div>'+team.slice(0,2).map(person).join("")+'</div><div class="vs">VS</div><div class="team '+(w==="B"?"winner":"")+'"><div class="team-label">TEAM B</div>'+team.slice(2).map(person).join("")+'</div></div><div class="result-controls" aria-label="Table '+(t+1)+' result">'+button("A","Team A wins")+button("tie","Tie")+button("B","Team B wins")+'</div><div class="bonus-row"><label class="'+(!w||w==="tie"?"disabled":"")+'"><input type="checkbox" data-bonus="'+t+'" '+(b?"checked":"")+' '+(!w||w==="tie"?"disabled":"")+'> Euchre bonus (+1 per winner)</label>'+(res?'<button class="linkbtn" data-action="clear" data-table="'+t+'">Clear</button>':"")+'</div></article>';
+}
+function warning(){return state.count===10&&state.variant==="original"?'<div class="notice"><strong>Uneven byes in the source schedule.</strong> Player 10 sits out five rounds, while players 3, 7 and 9 play all six. The balanced option in Players &amp; settings distributes byes more evenly.</div>':"";}
+function renderRounds(){
+ let r=state.round;const tables=schedule()[r];
+ return warning()+'<div class="round-nav">'+schedule().map((x,i)=>'<button data-action="round" data-round="'+i+'" class="'+(i===r?"selected ":"")+(fullRound(i)?"complete":"")+'" aria-current="'+(i===r?"step":"false")+'">Round '+(i+1)+'<small>'+roundCount(i)+' / '+x.length+' recorded'+(fullRound(i)?" ✓":"")+'</small></button>').join("")+'</div><div class="layout"><section><div class="section-head"><div><h2>Round '+(r+1)+'</h2><p>Select the winning team at each table.</p></div><span class="status '+(fullRound(r)?"done":"")+'">'+(fullRound(r)?"Round complete":"In progress")+'</span></div>'+(bye(r).length?'<div class="bye"><strong>Sitting out:</strong> '+teamName(bye(r))+' · 0 points each</div>':"")+tables.map((team,t)=>matchCard(team,r,t)).join("")+'<div class="round-actions"><button class="secondary" data-action="prev" '+(r===0?"disabled":"")+'>Previous round</button><button class="primary" data-action="'+(r===5?"standings":"next")+'" '+(!fullRound(r)?"disabled":"")+'>'+(r===5?"View standings":"Next round")+'</button></div></section>'+mini()+'</div>';
+}
+function renderStandings(){
+ const rows=compute(),n=recordedCount(),complete=n===gameCount(),ties=rows.filter(x=>x.rank===1);
+ return '<div class="section-head"><div><h2>'+(complete?"Final standings":"Tournament standings")+'</h2><p>'+(complete?(ties.length===1?"Winner: "+esc(rows[0].name):"First-place tie: "+ties.map(x=>esc(x.name)).join(", ")):"Scores update with each game.")+'</p></div><div class="actions"><button class="secondary" data-action="csv">Export CSV</button><button class="secondary" data-action="print">Print</button></div></div>'+warning()+'<section class="panel"><div class="table-wrap"><table><thead><tr><th>Place</th><th class="name">Player</th>'+Array.from({length:6},(_,i)=>'<th>R'+(i+1)+'</th>').join("")+'<th>Played</th><th>Byes</th><th>Wins</th><th>Bonuses</th><th>Total</th></tr></thead><tbody>'+rows.map(x=>'<tr class="'+(n&&x.rank===1?"top":"")+'"><td>'+(n?x.rank:"–")+'</td><td class="name"><small>#'+x.p+'</small> '+esc(x.name)+'</td>'+x.rounds.map(v=>'<td class="'+(v==="B"?"bye-mark":"")+'">'+(v===null?"–":v==="B"?"Bye":v)+'</td>').join("")+'<td>'+x.played+'</td><td>'+x.byes+'</td><td>'+x.wins+'</td><td>'+x.bonus+'</td><td class="total">'+x.points+'</td></tr>').join("")+'</tbody></table></div><p class="setting-note" style="margin:16px 0 0">Ranked by total points'+(state.tiebreak==="bonus"?", then number of Euchre bonus wins.":". Tied players share a place; use a playoff if needed.")+' Byes are scheduled, not games played. “–” means a game is not yet recorded.</p></section>';
+}
+function renderSetup(){
+ return '<div class="section-head"><div><h2>Players &amp; settings</h2><p>Assign names to the player numbers in the schedule.</p></div></div><div class="settings-grid"><section class="panel setup-panel"><h3>Tournament format</h3><div class="field"><label for="count">Number of players</label><select id="count">'+[6,8,10,12].map(n=>'<option value="'+n+'" '+(state.count===n?"selected":"")+'>'+n+' players</option>').join("")+'</select></div>'+(state.count===6?'<p class="setting-note">One table per round. Each player plays four games, sits out twice, and has four different partners.</p>':"")+ (state.count===10?'<div class="field"><label for="variant">10-player schedule</label><select id="variant"><option value="original" '+(state.variant==="original"?"selected":"")+'>Original PDF schedule</option><option value="balanced" '+(state.variant==="balanced"?"selected":"")+'>Balanced byes (alternative)</option></select></div><p class="setting-note">'+(state.variant==="original"?"Original: player 10 has five byes.":"Alternative: two players have two byes, others have one. No repeated partners.")+'</p>':"")+'<div class="field"><label for="tiebreak">Tiebreaker</label><select id="tiebreak"><option value="bonus" '+(state.tiebreak==="bonus"?"selected":"")+'>Most Euchre bonuses</option><option value="shared" '+(state.tiebreak==="shared"?"selected":"")+'>Shared rank / manual playoff</option></select></div><p class="setting-note">Changes to the number of players or schedule clear recorded results. Names are retained.</p><button class="secondary" data-action="reset">Start a new tournament</button></section><section class="panel setup-panel"><div class="section-head"><h3>Player roster</h3><span class="subtle">'+state.count+' players</span></div><div class="roster-grid">'+ids().map(p=>'<label><span class="number">'+p+'</span><input aria-label="Player '+p+' name" data-name="'+p+'" placeholder="Player '+p+'" maxlength="70" value="'+esc(state.names[p]||"")+'"></label>').join("")+'</div><button class="primary full" data-action="rounds">Go to score rounds</button></section></div><section class="panel rules"><h3>Scoring rules</h3><div class="rule-list"><div><strong>2</strong><span>Win</span></div><div><strong>3</strong><span>Win with Euchre bonus</span></div><div><strong>1</strong><span>Tie</span></div><div><strong>0</strong><span>Loss or bye</span></div></div><p class="setting-note">Each table plays one standard Euchre game to 10. A winning player receives 3 instead of 2 if their team euchred the opponents. The bonus is applied once per winning team per game, not per euchre.</p></section>';
+}
+function renderSchedule(){
+ return '<div class="section-head"><div><h2>Round schedule</h2><p>All six rounds · '+(state.count===6?"Balanced six-player schedule":state.count===10&&state.variant==="balanced"?"Balanced alternative":"Original PDF matchups")+'</p></div><button class="secondary" data-action="print">Print schedule</button></div>'+warning()+'<div class="schedule-grid">'+schedule().map((tables,r)=>'<section class="panel"><div class="section-head"><h3>Round '+(r+1)+'</h3><span class="status '+(fullRound(r)?"done":"")+'">'+roundCount(r)+' / '+tables.length+' recorded</span></div><table><thead><tr><th>Table</th><th>Team A</th><th>Team B</th><th>Result</th></tr></thead><tbody>'+tables.map((team,t)=>{const res=result(r,t);return '<tr><td>'+(t+1)+'</td><td>'+teamName(team.slice(0,2))+'</td><td>'+teamName(team.slice(2))+'</td><td>'+(res?(res.winner==="tie"?"Tie":"Team "+res.winner+(res.bonus?" + bonus":"")):"–")+'</td></tr>';}).join("")+'</tbody></table>'+(bye(r).length?'<div class="schedule-bye">Bye: '+teamName(bye(r))+'</div>':"")+'</section>').join("")+'</div>';
+}
+function csv(){
+ const rows=compute();const quote=s=>{let v=String(s);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+ const lines=[["Rank","Player #","Name","R1","R2","R3","R4","R5","R6","Played","Scheduled byes","Wins","Bonuses","Total"],...rows.map(x=>[recordedCount()?x.rank:"",x.p,x.name,...x.rounds.map(v=>v===null?"":v==="B"?"Bye (0)":v),x.played,x.byes,x.wins,x.bonus,x.points])];
+ let url=URL.createObjectURL(new Blob([lines.map(x=>x.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));let a=document.createElement("a");a.href=url;a.download="euchre-standings.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.tab){display(b.dataset.tab);return;}
+ let a=b.dataset.action,t=Number(b.dataset.table),key=state.round+"-"+t;
+ if(["standings","rounds"].includes(a)){display(a);return;}
+ if(a==="round"){state.round=Number(b.dataset.round);display();return;}
+ if(a==="prev"||a==="next"){state.round=Math.min(5,Math.max(0,state.round+(a==="next"?1:-1)));display();return;}
+ if(a==="result"){let w=b.dataset.value;state.results[key]={winner:w,bonus:w!=="tie"&&state.results[key]?.winner===w&&!!state.results[key]?.bonus};display();return;}
+ if(a==="clear"){delete state.results[key];display();return;}
+ if(a==="csv")csv();
+ if(a==="print")window.print();
+ if(a==="reset")confirmAction("Start a new tournament?","All recorded scores and player names will be cleared. Your selected tournament format will be kept.",()=>{state={...fresh(),count:state.count,variant:state.variant,tiebreak:state.tiebreak,tab:"setup"};display();});
+});
+document.addEventListener("input",e=>{if(e.target.dataset.name){state.names[e.target.dataset.name]=e.target.value;save();}});
+document.addEventListener("change",e=>{
+ let el=e.target;
+ if(el.dataset.bonus!==undefined){let res=result(state.round,Number(el.dataset.bonus));if(res&&res.winner!=="tie"){res.bonus=el.checked;display();}return;}
+ if(el.id==="tiebreak"){state.tiebreak=el.value;save();return;}
+ if(el.id==="count"||el.id==="variant"){
+  const old=el.id==="count"?String(state.count):state.variant,val=el.value;
+  const apply=()=>{if(el.id==="count"){state.count=Number(val);state.variant="original";}else state.variant=val;state.results={};state.round=0;display();};
+  if(recordedCount()){el.value=old;confirmAction("Change the schedule?","This will clear all recorded game results. Player names will be kept.",apply);}else apply();
+ }
+});
+display();
+
+</script>
+</body></html>
